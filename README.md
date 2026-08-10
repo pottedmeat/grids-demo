@@ -1,6 +1,6 @@
 # 170-column grid comparison: PrimeNG v21 vs AG Grid
 
-A single Angular 21 app with two routes, each rendering the **same** 2,000-row ×
+A single Angular 21 app with two routes, each rendering the **same** 5,000-row ×
 170-column dataset, paginated at **25 rows per page**:
 
 | Route      | Grid                                |
@@ -52,7 +52,7 @@ side doing more work than the other:
 - `src/app/data/format.ts` — one `formatCell(value, type)` used by PrimeNG's
   template and AG Grid's `valueFormatter`.
 - `src/app/data/grid-data.service.ts` — root-provided, generated once and shared
-  by both routes. `ROW_COUNT = 2000`, `ROWS_PER_PAGE = 25`.
+  by both routes. `ROW_COUNT = 5000`, `ROWS_PER_PAGE = 25`.
 
 ## Per-grid configuration
 
