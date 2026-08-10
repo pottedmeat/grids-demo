@@ -1,0 +1,12 @@
+<header>
+  <h1>170-column grid comparison</h1>
+  <nav>
+    <a routerLink="/primeng" routerLinkActive="active">PrimeNG v21 Table</a>
+    <a routerLink="/ag-grid" routerLinkActive="active">AG Grid</a>
+  </nav>
+  <span class="stats">{{ columnCount }} columns · {{ rowCount }} rows · {{ pageSize }} per page</span>
+</header>
+
+<main>
+  <router-outlet />
+</main>
