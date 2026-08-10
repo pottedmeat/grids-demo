@@ -15,6 +15,29 @@ npm install
 npm start          # http://localhost:4200
 ```
 
+## Deploy (Netlify)
+
+`netlify.toml` holds the whole configuration — connect the repo in the Netlify
+dashboard ("Add new site" → "Import an existing project") and it needs no
+further setup. Or from the CLI:
+
+```bash
+npm run build
+npx netlify-cli deploy --prod    # first run prompts to link/create the site
+```
+
+| Setting     | Value                     |
+| ----------- | ------------------------- |
+| Build       | `npm run build`           |
+| Publish     | `dist/grids-demo/browser` |
+| Node        | 22                        |
+
+The one rule that matters: the SPA redirect (`/* → /index.html`, **status 200**).
+Without it Netlify 404s on `/primeng` and `/ag-grid`, since only `/` exists as a
+file. Status 200 rather than 301 so the URL is preserved and the router can read
+it. Hashed JS/CSS get immutable caching; `index.html` is set to revalidate so a
+new deploy is picked up immediately.
+
 ## Shared data layer
 
 Both grids read from the same sources, so the comparison isn't skewed by one

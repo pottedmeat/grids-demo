@@ -1,0 +1,30 @@
+[build]
+  command = "npm run build"
+  publish = "dist/grids-demo/browser"
+
+[build.environment]
+  # Angular 21 requires ^20.19 || ^22.12 || >=24.
+  NODE_VERSION = "22"
+
+# The app routes client-side (/primeng, /ag-grid), so every path has to be
+# served index.html and resolved by the router. 200, not 301: a redirect would
+# change the URL and lose the deep link.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
